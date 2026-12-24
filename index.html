@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
 <div id="hud" hidden><div class="p"><div id="pos">1<small> of 8</small></div><div id="lap">Lap 1/4</div></div>
 <div class="p" id="water"></div>
 <div><div class="p" style="padding:4px"><canvas id="map" width="224" height="132"></canvas></div>
-<div class="r"><button id="snd" aria-label="Sound"></button><button id="pause" aria-label="Pause"><svg width="18" height="18" fill="currentColor"><path d="M2 1h5v16H2zM11 1h5v16h-5z"/></svg></button></div></div></div>
+<div class="r"><button id="full" aria-label="Full screen" hidden></button><button id="snd" aria-label="Sound"></button><button id="pause" aria-label="Pause"><svg width="18" height="18" fill="currentColor"><path d="M2 1h5v16H2zM11 1h5v16h-5z"/></svg></button></div></div></div>
 <div id="st" class="p" hidden><span id="kmh">0 km/h</span><span id="ammo"></span><span id="bar"><i></i></span></div>
 <div id="msg" role="status"></div>
 <div id="touch" hidden>
@@ -617,7 +617,7 @@ function place(c,k){const m=M[(k+N)%N];c.x=m.x;c.y=m.y;c.a=m.h;c.p=(k+N)%N;c.vx=
 function fire(c){if(!T.harp||c.har<1||c.cool>0||c.tow>0||c.stall>0)return;c.har--;c.cool=.5;shots.push({x:c.x+cos(c.a)*20,y:c.y+sin(c.a)*20,a:c.a,t:.5,o:c});sfx('harpoon',c)}
 function drop(c){if(c.air>0||J.some(j=>abs(c.p-j.k)<22)||XS.some(x=>circ(c.p,x.a)<20||circ(c.p,x.b)<20)||c.trap<1||c.cool>0||c.stall>0)return;c.trap--;c.cool=.5;oils.push({k:c.p,x:c.x-cos(c.a)*34,y:c.y-sin(c.a)*34,t:24,arm:.7,o:c});sfx('drop',c)}
 // ---- input
-const key={};const map={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'b',s:'b',' ':'h',x:'f',Shift:'t',c:'t'};
+const key={};const map={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'b',s:'b',' ':'h',v:'h',x:'f',Shift:'t',c:'t'};
 let hit={f:0,t:0};
 addEventListener('keydown',e=>{const k=map[e.key.length===1?e.key.toLowerCase():e.key];if(k&&mode==='race'){e.preventDefault();if(!e.repeat&&hit[k]===0)hit[k]=1;key[k]=1}if((e.key==='Escape'||e.key.toLowerCase()==='p')&&!e.repeat)toggle()});
 addEventListener('keyup',e=>{const k=map[e.key.length===1?e.key.toLowerCase():e.key];if(k)key[k]=0});
@@ -627,7 +627,7 @@ let gasOff=-9,keepGas=-9,padOn=false;const now=()=>performance.now()/1000,BTN={b
 const press=(p,id)=>{const k=BTN[id];p.on.push(id);p.at=id;key[k]=1;$(id).classList.add('on');if(k in hit){hit[k]=1;if(now()-gasOff<.45)p.keep=true}};
 const lift=(p,id)=>{const k=BTN[id];p.on=p.on.filter(x=>x!==id);if(![...held.values()].some(q=>q.on.includes(id))){key[k]=0;$(id).classList.remove('on')}if(k==='u')gasOff=now()};
 for(const id in BTN){const b=$(id);b.onpointerdown=e=>{e.preventDefault();padOn=false;try{b.setPointerCapture(e.pointerId)}catch{}const p={on:[],at:null,keep:false};held.set(e.pointerId,p);press(p,id)};
- b.onpointermove=e=>{const p=held.get(e.pointerId);if(!p)return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#touch button')?.id;if(!t||t===p.at)return;const w=t==='bh'||t==='bt';for(const x of[...p.on])if(x!==t&&!(x==='bg'&&w))lift(p,x);if(p.on.includes(t))p.at=t;else press(p,t)};
+ b.onpointermove=e=>{const p=held.get(e.pointerId);if(!p)return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#touch button')?.id;if(!t||t===p.at)return;const w=t==='bh'||t==='bt'||t==='bd';for(const x of[...p.on])if(x!==t&&!(x==='bg'&&w))lift(p,x);if(p.on.includes(t))p.at=t;else press(p,t)};
  b.onpointerup=b.onpointercancel=e=>{const p=held.get(e.pointerId);if(!p)return;for(const x of[...p.on])lift(p,x);held.delete(e.pointerId);if(p.keep)keepGas=now()+.4};b.oncontextmenu=e=>e.preventDefault()}
 let padF=0,padT=0,hbOn=false;
 // analog pedals: 0 to 1 each. The Android app sends its own readings; elsewhere the browser's are used
@@ -684,7 +684,7 @@ function step(dt){clock+=dt;level=waterAt(clock);if(hv)for(const q of WET)q.w=cl
   let f=c.vx*cos(c.a)+c.vy*sin(c.a),l=-c.vx*sin(c.a)+c.vy*cos(c.a);
   const sf=c.onS||S.length>1&&near(S,c.x,c.y)[0]<SW()&&near(M,c.x,c.y)[0]>HW(c.p)?null:SURF[SF[c.p]];c.oil=max(0,c.oil-dt);
   // hold: how well the tyres bite, 1 on dry road. It rules sliding, braking and pulling away
-  const hb=!c.ai&&!c.fin&&hbOn&&c.air<=0&&c.stall<=0&&count<=0&&f>50,hold0=c.air>0?1:c.oil>0?.1+.25*max(0,1-c.oil/.6):sf?sf[1]:1,hold=hb?min(hold0,.17):hold0;if(hb)c.hbT=.9;const slide=atan2(l,max(40,abs(f)));if(c.oil>0&&c.ai)st*=.45;
+  const hb=!c.ai&&!c.fin&&hbOn&&c.air<=0&&c.stall<=0&&count<=0&&f>50,hold0=c.air>0?1:c.oil>0?.1+.25*max(0,1-c.oil/.6):sf?sf[1]:1,hold=hb?min(hold0,.17):hold0;if(hb){c.hbT=.9;if(gas>0)gas=0}const slide=atan2(l,max(40,abs(f)));if(c.oil>0&&c.ai)st*=.45;
   let top=(sf&&c.air<=0?sf[2]:1)*T.top*(.8+.2*min(1,c.hp/60))*(c.ai&&c.i?c.skill*pace()*ease(c):c.ai?c.skill:1)*(c.i?1:1+.025*up('eng'));if(c.stall>0)top=0;
   const a0=c.a;if(c.spin>0){c.a+=9*dt;gas=0}else c.a+=(hold<.7&&st*l<0?max(0,1-abs(slide)/(hb?1.8:c.oil>0?1.1:1.45)):1)*(hb?1.75:c.oil>0?.8:1)*st*T.steer*dt*(gas&&abs(f)<55?(f<-4||gas<0&&f<4?-.5:.5):cl(f/110,-1,1))*(1-(c.ai?.26:.36)*cl(f/T.top,0,1));
   if(J.length&&c.air<=0&&!c.fly&&f>JUMP)for(const{k,L}of J)if(c.p>=k&&c.p<k+3){c.air=c.airT=L/f;c.fly=true;puff(c.x,c.y,'#ffffffaa',6,60);if(!c.ai)sfx('jump',c)}
@@ -1064,7 +1064,15 @@ const card=i=>[TRK[i]].map(t=>`<button data-i="${i}"><svg viewBox="0 0 ${1600*t.
 const trk=()=>{$('trk').style.setProperty('--n',CUPS[view][1].length);$('trk').innerHTML=CUPS[view][1].map(card).join('');[...$('trk').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===solo))};
 const pick=i=>{solo=i;view=CUPS.findIndex(c=>c[1].includes(i));load(i);getBest();reset(true);cam.x=1e6;trk();try{localStorage.rusttrack=i}catch{}};
 $('trk').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);if(!$('res').hidden){$('res').hidden=true;$('ttl').textContent='Rustline Rally';$('sub').textContent='Seven rivals. Pick a cup, then a track.';$('go').textContent='Start race'}}};
-$('pause').onclick=toggle;$('go').onclick=()=>{$('quit').hidden=true;paused?toggle():start()};
+// full screen: browsers only allow it straight after a tap or click. The Android app already fills the screen
+const FD=document,FE=FD.documentElement,inApp=location.protocol==='file:'&&/; wv\)/.test(navigator.userAgent),canFull=!inApp&&!!((FD.fullscreenEnabled||FD.webkitFullscreenEnabled)&&(FE.requestFullscreen||FE.webkitRequestFullscreen)),isFull=()=>!!(FD.fullscreenElement||FD.webkitFullscreenElement);
+let wantFull=touch;try{if(localStorage.rustfull)wantFull=localStorage.rustfull==='1'}catch{}
+const goFull=async()=>{if(!canFull||isFull())return;try{await(FE.requestFullscreen?FE.requestFullscreen({navigationUI:'hide'}):FE.webkitRequestFullscreen());if(touch)await screen.orientation?.lock?.('landscape')}catch{}};
+const fullIcon=()=>{const f=isFull();$('full').hidden=!canFull;$('full').setAttribute('aria-label',f?'Leave full screen':'Full screen');$('full').innerHTML=`<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="${f?'M6 1v5H1M12 1v5h5M6 17v-5H1M12 17v-5h5':'M1 6V1h5M17 6V1h-5M1 12v5h5M17 12v5h-5'}"/></svg>`};fullIcon();
+$('full').onclick=()=>{wantFull=!isFull();try{localStorage.rustfull=wantFull?'1':'0'}catch{}if(wantFull)goFull();else(FD.exitFullscreen||FD.webkitExitFullscreen).call(FD);$('full').blur()};
+// leaving with the back gesture in the middle of a race pauses it; Resume goes full screen again
+for(const e of['fullscreenchange','webkitfullscreenchange'])FD.addEventListener(e,()=>{fullIcon();if(!isFull()&&wantFull&&touch&&mode==='race'&&!paused)toggle()});
+$('pause').onclick=toggle;$('go').onclick=()=>{if(wantFull)goFull();$('quit').hidden=true;paused?toggle():start()};
 $('quit').onclick=()=>{paused=false;mode='demo';endT=0;$('quit').hidden=true;$('tune').open=false;$('res').hidden=true;$('ttl').textContent='Rustline Rally';$('sub').textContent=gm==='champ'?`Finish ${THRU}th or better to move on. Upgrades carry over between cups.`:'Seven rivals. Pick a cup, then a track.';reset(true);cam.x=1e6;say('',0);ui(false);render()};
 const toCup=i=>{C={...C,cup:i,r:0,pts:Array(NC).fill(0),done:false};saveC()};let view=0;
 const TH=['1st','2nd','3rd','4th','5th','6th','7th','8th'];
@@ -1081,7 +1089,7 @@ function finish(){const p=order.indexOf(cars[0]),champ=gm==='champ',thru=p<THRU,
  $('ttl').textContent=p?TH[p]+' place':'You won!';$('sub').textContent=champ?(thru?`You earned ${got} credits.`:`You needed ${THRU}th to move on. Take ${got} credits, upgrade and try again.`):best?`Your best lap so far: ${best.toFixed(1)}s`:'Race done.';
  const o=[...order];if(champ){C.cash+=got;if(thru){o.forEach((c,i)=>C.pts[c.i]+=PTS[i]);if(C.r<CUPS[C.cup][1].length-1)C.r++;else{C.done=true;const pl=C.pts.filter(x=>x>C.pts[0]).length+1;C.won[C.cup]=min(C.won[C.cup]||9,pl)}}saveC()}
  const r=$('res');r.hidden=champ;r.replaceChildren(...o.map((c,i)=>{const l=document.createElement('li'),b=document.createElement('span');l.textContent=`${i+1}. ${c.name}`;if(!c.i)l.className='me';b.textContent=c.fin?c.fin.toFixed(1)+'s':'still racing';l.append(b);return l}));render();if(!champ){$('go').textContent='Race again';$('gm').hidden=$('cups').hidden=$('trk').hidden=true;$('quit').textContent='Choose another track';$('quit').hidden=false}$('menu').scrollTop=0}
-$('keys').textContent=touch?'The car accelerates by itself. Steer on the left; brake, harpoon and trap on the right.':'Arrows or WASD to drive, Space for the handbrake, X for the harpoon, Shift to drop oil, P to pause. Gamepads work too.';
+$('keys').textContent=touch?'The car accelerates by itself. Steer on the left; brake, harpoon and trap on the right.':'Arrows or WASD to drive, Space or V for the handbrake, X for the harpoon, Shift to drop oil, P to pause. Gamepads work too.';
 const save=()=>{try{localStorage.rustline=JSON.stringify(T)}catch{}window.claude?.hot?.snapshot?.(()=>({T}))};
 const show=()=>{document.body.classList.toggle('noharp',!T.harp);document.body.classList.toggle('man',touch&&!!T.gas);if(touch)$('keys').textContent=T.gas?'Hold Gas to accelerate. Drift is the handbrake: tap it as you turn into a sharp corner. Slide from Gas to a weapon to fire without slowing.':'The car accelerates by itself. Drift is the handbrake: tap it as you turn into a sharp corner. Harpoon and oil are on the right.';SL.forEach(([k,,,,,f])=>{$('s-'+k).value=T[k];$('o-'+k).textContent=f(T[k])})};
 $('sl').innerHTML=SL.map(([k,n,a,b,s])=>`<label>${n}<input type="range" id="s-${k}" min="${a}" max="${b}" step="${s}"><output id="o-${k}"></output></label>`).join('');
