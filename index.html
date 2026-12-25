@@ -61,9 +61,10 @@ h1{margin:0;font:800 52px/1 "Barlow Condensed",sans-serif}#box p{margin:8px 0}
 label{display:grid;grid-template-columns:7.2em 1fr 5.2em;gap:10px;align-items:center;min-height:42px}label output{text-align:right;color:var(--sun);font-weight:700}
 input{width:100%;height:32px;accent-color:var(--rust);touch-action:pan-y}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+#ver{position:fixed;right:max(10px,env(safe-area-inset-right),var(--sr,0px));bottom:max(6px,env(safe-area-inset-bottom));z-index:2;font-size:14px;line-height:1;font-weight:700;color:#f7ead2;background:#1c140ecc;border-radius:6px;padding:4px 7px;pointer-events:none}#menu:has(#gm[hidden]) #ver,#menu:has(#tune[open]) #ver{display:none}@media(orientation:landscape) and (max-height:500px){#keys{padding-right:92px}}
 #res{padding:0;list-style:none;margin:8px 0;font-size:17px}#res li{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid #f7ead222}#res .me{color:var(--sun);font-weight:700}
 </style>
-<div id="menu"><div id="box"><h1 id="ttl">Rustline Rally</h1><p id="sub">Seven rivals. Pick a cup, then a track.</p>
+<div id="menu"><div id="ver">Version 3.4</div><div id="box"><h1 id="ttl">Rustline Rally</h1><p id="sub">Seven rivals. Pick a cup, then a track.</p>
 <ol id="res" hidden></ol><div id="gm" role="group" aria-label="Mode"><button data-m="single">Single race</button><button data-m="champ">Championship</button></div><div id="cups" role="group" aria-label="Cup"></div><div id="ch" hidden><h2 id="rd"></h2><div id="cash"></div><div id="shop"></div><ol id="tab"></ol></div><div id="trk" role="group" aria-label="Track"></div><button id="go">Start race</button><button id="quit" class="sec" hidden>Quit to menu</button>
 <p id="keys"></p>
 <details id="tune"><summary>Sound and handling</summary><div id="sl"></div><button class="sec" id="def">Reset to defaults</button></details></div></div>
