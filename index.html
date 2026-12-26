@@ -47,6 +47,13 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
 <button id="br" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M8 4l9 8-9 8z" fill="#f7ead2"/></svg></button>
 <button id="bg">Gas</button><button id="bb">Brake</button><button id="bd">Drift</button><button id="bh">Harpoon</button><button id="bt">Oil</button></div>
 <style>
+#gor{display:flex;gap:8px;margin:8px 0}#gor #go{flex:1;margin:0}#gor .sec{font-weight:700;font-size:18px;white-space:nowrap}
+.ov{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:8px max(8px,env(safe-area-inset-left));background:#120c08cc;overflow:auto;touch-action:pan-y}.pan{width:min(600px,100%);background:#1c140e;border-radius:14px;padding:12px 16px;box-shadow:0 0 0 2px #f7ead22b}.pan h2{margin:0;font:800 30px/1 "Barlow Condensed",sans-serif}
+.nh{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}#newh{color:var(--sun)}#newt{font-weight:700;margin-top:3px}#slots{display:flex;gap:5px}#slots span{width:34px;height:44px;border-bottom:4px solid #f7ead255;font:800 36px/40px "Barlow Condensed",sans-serif;text-align:center}#slots .on{border-color:var(--sun)}
+#keysg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:10px 0}#keysg button{height:44px;border-radius:8px;background:#f7ead21f;font-weight:700;font-size:22px;display:grid;place-items:center;padding:0}#keysg button:active{background:var(--sun);color:#1c140e}
+.nb{display:flex;gap:8px}#nok,#recx{flex:1;min-height:46px;background:var(--rust);border-radius:10px;font-weight:800;font-size:22px}#nok:disabled{opacity:.45;cursor:default}
+.rh{display:flex;align-items:center;gap:10px}.rt{flex:1;text-align:center}.rt h2{font-size:26px}#recw{font-size:15px;line-height:1.1;margin-top:2px}.rh .sec{width:52px;padding:0;font-size:30px;line-height:1}.rb{position:relative}#recn{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-weight:700}#recl{list-style:none;margin:6px 0 8px;padding:0}#recl li{display:grid;grid-template-columns:34px 1fr auto;padding:0 8px;height:31px;align-items:center;font-weight:700;font-size:21px;border-radius:6px;font-variant-numeric:tabular-nums}#recl li:nth-child(odd){background:#f7ead212}#recl .no{opacity:.35}#recl li:first-child{color:var(--sun)}#recl .me{background:var(--sun)!important;color:#1c140e!important}#recx{width:100%}
+@media(max-width:560px){#keysg{grid-template-columns:repeat(7,minmax(0,1fr))}#slots span{width:30px}}
 #menu{position:fixed;inset:0;overflow:auto;touch-action:pan-y;display:grid;justify-items:center;padding:16px;background:linear-gradient(#1c140e33,#1c140ecc)}
 #box{margin:auto;width:min(720px,100%);background:#1c140eee;border-radius:14px;padding:20px}
 h1{margin:0;font:800 52px/1 "Barlow Condensed",sans-serif}#box p{margin:8px 0}
@@ -66,8 +73,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 #ver{position:fixed;right:max(10px,env(safe-area-inset-right),var(--sr,0px));bottom:max(6px,env(safe-area-inset-bottom));z-index:2;font-size:14px;line-height:1;font-weight:700;color:#f7ead2;background:#1c140ecc;border-radius:6px;padding:4px 7px;pointer-events:none}#menu:has(#gm[hidden]) #ver,#menu:has(#tune[open]) #ver{display:none}@media(orientation:landscape) and (max-height:500px){#keys{padding-right:92px}}
 #res{padding:0;list-style:none;margin:8px 0;font-size:17px}#res li{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid #f7ead222}#res .me{color:var(--sun);font-weight:700}
 </style>
-<div id="menu"><div id="ver">Version 5.1</div><div id="box"><h1 id="ttl">Rustline Rally</h1><p id="sub">Seven rivals. Pick a cup, then a track.</p>
-<ol id="res" hidden></ol><div id="gm" role="group" aria-label="Mode"><button data-m="single">Single race</button><button data-m="champ">Championship</button></div><div id="cups" role="group" aria-label="Cup"></div><div id="ch" hidden><h2 id="rd"></h2><div id="cash"></div><div id="shop"></div><ol id="tab"></ol></div><div id="trk" role="group" aria-label="Track"></div><button id="go">Start race</button><button id="quit" class="sec" hidden>Quit to menu</button>
+<div id="names" class="ov" role="dialog" aria-modal="true" aria-labelledby="newh" hidden><div class="pan"><div class="nh"><div><h2 id="newh"></h2><div id="newt"></div></div><div id="slots" aria-label="Your name"></div></div><div id="keysg"></div><div class="nb"><button id="nno" class="sec">Don't save</button><button id="nok">Save and share</button></div></div></div>
+<div id="recs" class="ov" role="dialog" aria-modal="true" aria-labelledby="rect" hidden><div class="pan"><div class="rh"><button id="recp" class="sec" aria-label="Previous track">‹</button><div class="rt"><h2 id="rect"></h2><div id="recw"></div></div><button id="recq" class="sec" aria-label="Next track">›</button></div><div class="rb"><ol id="recl"></ol><p id="recn">No laps here yet. Be the first.</p></div><button id="recx">Close</button></div></div>
+<div id="menu"><div id="ver">Version 5.3</div><div id="box"><h1 id="ttl">Rustline Rally</h1><p id="sub">Seven rivals. Pick a cup, then a track.</p>
+<ol id="res" hidden></ol><div id="gm" role="group" aria-label="Mode"><button data-m="single">Single race</button><button data-m="champ">Championship</button></div><div id="cups" role="group" aria-label="Cup"></div><div id="ch" hidden><h2 id="rd"></h2><div id="cash"></div><div id="shop"></div><ol id="tab"></ol></div><div id="trk" role="group" aria-label="Track"></div><div id="gor"><button id="go">Start race</button><button id="recb" class="sec">Lap records</button></div><button id="quit" class="sec" hidden>Quit to menu</button>
 <p id="keys"></p>
 <details id="tune"><summary>Sound and handling</summary><div id="sl"></div><button class="sec" id="def">Reset to defaults</button></details></div></div>
 <script>
@@ -1369,7 +1378,7 @@ function step(dt){clock+=dt;sgStep(dt);level=waterAt(clock);if(hv)for(const q of
     if(!c.fin){const hd=q.h,w=wrap(hd-c.a);if(abs(w)<(c.ai?1.2:2.2)&&c.vx*cos(c.a)+c.vy*sin(c.a)>-5)c.a+=w*min(1,dt*(c.ai?2.5:1.7))}}}
   // progress
   const pn=ds<SW()&&dm>HW(km)*.9?iA+(iB-iA)*ks/(S.length-1):km;c.p=km;let dp=pn-(((c.prog%N)+N)%N);if(dp>N/2)dp-=N;if(dp<-N/2)dp+=N;c.prog+=dp;
-  const lap=floor(c.prog/N)+1;if(lap>c.lap){if(c.lap>0&&!c.fin){const t=time-c.lt;{const q=5+(c.i?0:up('ammo'));c.har=min(q,c.har+1);c.trap=min(q,c.trap+1)}if(!c.ai&&mode==='race'){if(!best||t<best){best=t;try{localStorage[bk()]=t}catch{}}if(lap<=LAPS)say(lap===LAPS?'Final lap':'Lap '+t.toFixed(1)+'s',1.4);beep(660,.2,'triangle',.15)}}
+  const lap=floor(c.prog/N)+1;if(lap>c.lap){if(c.lap>0&&!c.fin){const t=time-c.lt;{const q=5+(c.i?0:up('ammo'));c.har=min(q,c.har+1);c.trap=min(q,c.trap+1)}if(!c.ai&&mode==='race'){lapDone(t);raceB=raceB?min(raceB,t):t;if(lap<=LAPS)say(lap===LAPS?'Final lap':'Lap '+t.toFixed(1)+'s',1.4);beep(660,.2,'triangle',.15)}}
    c.lap=lap;c.lt=time;if(mode==='race'&&lap>LAPS&&!c.fin){c.fin=time;if(c.i===0){endT=1.8;say('Finish!',1.6)}}}
   // stuck
   c.stuck=hypot(c.vx,c.vy)<18&&count<=0&&gas>.3&&c.stall<=0?c.stuck+dt:0;if(c.stuck>1.6)place(c,km);
@@ -1385,7 +1394,7 @@ function step(dt){clock+=dt;sgStep(dt);level=waterAt(clock);if(hv)for(const q of
  shots=shots.filter(s=>s.t>0);oils=oils.filter(s=>s.t>0);puffs=puffs.filter(s=>s.t>0);
  order=[...cars].sort((a,b)=>(a.fin&&b.fin)?a.fin-b.fin:a.fin?-1:b.fin?1:b.prog-a.prog);
  if(endT>0&&(endT-=dt)<=0)finish()}
-let endT=0,tramHits=0;
+let endT=0,tramHits=0,raceB=0;
 // ---- shader effects: the finished 2D frame goes to the graphics chip with two small helper pictures:
 // mask (red = water, green = hot air, blue = lava) and light (coloured lamps, beams and glows)
 const FXT={'Fimbul Fjord':{amb:[.6,.68,.84],night:1,fog:.25},'Mount Cinder':{amb:[.66,.56,.54],night:1,fog:.4,ember:1},'Dead End':{amb:[.34,.4,.42],night:1,fog:.8},'Twister Flats':{amb:[.62,.68,.64],night:1,fog:.3},'Tidebreak Pier':{amb:[1,1,1],sea:['#2f93a8','#52b3bd'],swell:1},'Causeway Knot':{amb:[1,1,1],sea:['#2f93a8','#52b3bd'],swell:1},'Rooftop Run':{amb:[.19,.22,.39],night:1},'Night Shift Foundry':{amb:[.2,.18,.25],night:1,fog:.6},'Cowbell Hollow':{amb:[.17,.22,.37],night:1,fog:.5},'Observatory Peak':{amb:[.16,.2,.36],night:1,fog:.5},'Lantern Market':{amb:[.17,.15,.31],night:1,fog:.4},'Lighthouse Loop':{amb:[.13,.16,.29],sea:['#23485c'],night:1,fog:1},'Cinder Ridge':{amb:[.8,.76,.8],lava:['#e2622a'],ember:1}};
@@ -1754,9 +1763,9 @@ function icon(){$('snd').innerHTML=`<svg width="22" height="18" fill="none" stro
 $('snd').onclick=()=>{mute=!mute;try{localStorage.rustmute=mute?1:0}catch{}icon()};
 // ---- menus
 let paused=false;
-const ui=r=>{$('hud').hidden=$('st').hidden=!r;$('touch').hidden=!r||!touch;$('menu').hidden=r};
-function start(){audio();if(gm==='champ'){if(C.done){toCup((C.cup+1)%CUPS.length)}load(CUPS[C.cup][1][C.r]);getBest()}mode='race';reset(false);count=3.6;paused=false;endT=0;say('',0);ui(true);cam.x=1e6;document.activeElement?.blur()}
-function toggle(){if(mode!=='race'||endT>0)return;paused=!paused;ui(!paused);if(paused){$('ttl').textContent='Paused';$('sub').textContent=`Changes to the sliders apply straight away. The race was running at ${round(FX.fps)} frames a second.`;$('res').hidden=$('trk').hidden=$('gm').hidden=$('ch').hidden=$('cups').hidden=true;$('go').textContent='Resume';$('menu').scrollTop=0;$('quit').textContent='Quit to menu';$('quit').hidden=false;$('tune').open=true}}
+const ui=r=>{$('recb').hidden=false;$('hud').hidden=$('st').hidden=!r;$('touch').hidden=!r||!touch;$('menu').hidden=r};
+function start(){audio();lapB=raceB=0;lapWhy='';if(gm==='champ'){if(C.done){toCup((C.cup+1)%CUPS.length)}load(CUPS[C.cup][1][C.r]);getBest()}mode='race';reset(false);count=3.6;paused=false;endT=0;say('',0);ui(true);cam.x=1e6;document.activeElement?.blur()}
+function toggle(){if(mode!=='race'||endT>0)return;paused=!paused;ui(!paused);if(paused){$('ttl').textContent='Paused';$('sub').textContent=`Changes to the sliders apply straight away. The race was running at ${round(FX.fps)} frames a second.`;$('res').hidden=$('trk').hidden=$('gm').hidden=$('ch').hidden=$('cups').hidden=true;$('go').textContent='Resume';$('recb').hidden=true;$('menu').scrollTop=0;$('quit').textContent='Quit to menu';$('quit').hidden=false;$('tune').open=true}}
 const card=i=>[TRK[i]].map(t=>`<button data-i="${i}"><svg viewBox="0 0 ${1600*t.K} ${930*t.K}" fill="none" stroke="#f7ead2" stroke-width="${(t.d?.fold?34:60)*t.K}" stroke-linejoin="round"><path d="M${t.M.filter((_,k)=>k%6==0).map(p=>round(p.x)+' '+round(p.y)).join('L')}Z"/></svg><b>${t.name}</b>${t.info}</button>`).join('');
 const trk=()=>{{const n=CUPS[view][1].length;$('trk').style.setProperty('--n',n);$('trk').style.setProperty('--c',n>5?Math.ceil(n/2):n)}$('trk').innerHTML=CUPS[view][1].map(card).join('');[...$('trk').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===solo))};
 const pick=i=>{solo=i;view=CUPS.findIndex(c=>c[1].includes(i));load(i);getBest();reset(true);cam.x=1e6;trk();try{localStorage.rusttrack=i}catch{}};
@@ -1770,7 +1779,7 @@ $('full').onclick=()=>{wantFull=!isFull();try{localStorage.rustfull=wantFull?'1'
 // leaving with the back gesture in the middle of a race pauses it; Resume goes full screen again
 for(const e of['fullscreenchange','webkitfullscreenchange'])FD.addEventListener(e,()=>{fullIcon();if(!isFull()&&wantFull&&touch&&mode==='race'&&!paused)toggle()});
 $('pause').onclick=toggle;$('go').onclick=()=>{if(wantFull)goFull();$('quit').hidden=true;paused?toggle():start()};
-$('quit').onclick=()=>{paused=false;mode='demo';endT=0;$('quit').hidden=true;$('tune').open=false;$('res').hidden=true;$('ttl').textContent='Rustline Rally';$('sub').textContent=gm==='champ'?`Finish ${THRU}th or better to move on. Upgrades carry over between cups.`:'Seven rivals. Pick a cup, then a track.';reset(true);cam.x=1e6;say('',0);ui(false);render()};
+$('quit').onclick=()=>{if(paused)recCheck();paused=false;mode='demo';endT=0;$('quit').hidden=true;$('tune').open=false;$('res').hidden=true;$('ttl').textContent='Rustline Rally';$('sub').textContent=gm==='champ'?`Finish ${THRU}th or better to move on. Upgrades carry over between cups.`:'Seven rivals. Pick a cup, then a track.';reset(true);cam.x=1e6;say('',0);ui(false);render()};
 const toCup=i=>{C={...C,cup:i,r:0,pts:Array(NC).fill(0),done:false};saveC()};let view=0;
 const TH=['1st','2nd','3rd','4th','5th','6th','7th','8th'];
 function render(){const c=gm==='champ',on=c?C.cup:view;$('cups').hidden=false;$('cups').innerHTML=CUPS.map(([n],i)=>`<button data-c="${i}" aria-pressed="${i===on}">${n}${c&&C.won[i]?' '+TH[C.won[i]-1]:''}</button>`).join('');if(!c)trk();$('gm').hidden=false;$('trk').hidden=c;$('ch').hidden=!c;for(const b of $('gm').children)b.setAttribute('aria-pressed',b.dataset.m===gm);if(!c){$('go').textContent='Start race';return}
@@ -1783,9 +1792,9 @@ $('cups').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b
 $('shop').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k,l=C.up[k];if(l>=MAX||C.cash<COST[l])return;C.cash-=COST[l];C.up[k]++;saveC();render()};
 $('gm').onclick=e=>{const b=e.target.closest('button');if(!b)return;gm=b.dataset.m;$('res').hidden=true;$('ttl').textContent='Rustline Rally';$('sub').textContent=gm==='champ'?`Finish ${THRU}th or better to move on. Upgrades carry over between cups.`:'Seven rivals. Pick a cup, then a track.';if(gm==='champ'){load(CUPS[C.cup][1][C.r]);reset(true);cam.x=1e6}else pick(solo);saveC();render()};
 function finish(){const p=order.indexOf(cars[0]),champ=gm==='champ',thru=p<THRU,got=champ?(thru?PAY[p]:PAY[p]/2):0;jingle(p);mode='demo';cars[0].ai=true;say('',0);ui(false);
- $('ttl').textContent=p?TH[p]+' place':'You won!';$('sub').textContent=champ?(thru?`You earned ${got} credits.`:`You needed ${THRU}th to move on. Take ${got} credits, upgrade and try again.`):best?`Your best lap so far: ${best.toFixed(1)}s`:'Race done.';
+ $('ttl').textContent=p?TH[p]+' place':'You won!';$('sub').textContent=champ?(thru?`You earned ${got} credits.`:`You needed ${THRU}th to move on. Take ${got} credits, upgrade and try again.`):raceB?`Your best lap this race: ${two(raceB)} s.`+(lapWhy&&!lapB?` It doesn't count for the lap records, because ${lapWhy}.`:''):'Race done.';
  const o=[...order];if(champ){C.cash+=got;if(thru){o.forEach((c,i)=>C.pts[c.i]+=PTS[i]);if(C.r<CUPS[C.cup][1].length-1)C.r++;else{C.done=true;const pl=C.pts.filter(x=>x>C.pts[0]).length+1;C.won[C.cup]=min(C.won[C.cup]||9,pl)}}saveC()}
- const r=$('res');r.hidden=champ;r.replaceChildren(...o.map((c,i)=>{const l=document.createElement('li'),b=document.createElement('span');l.textContent=`${i+1}. ${c.name}`;if(!c.i)l.className='me';b.textContent=c.fin?c.fin.toFixed(1)+'s':'still racing';l.append(b);return l}));render();if(!champ){$('go').textContent='Race again';$('gm').hidden=$('cups').hidden=$('trk').hidden=true;$('quit').textContent='Choose another track';$('quit').hidden=false}$('menu').scrollTop=0}
+ const r=$('res');r.hidden=champ;r.replaceChildren(...o.map((c,i)=>{const l=document.createElement('li'),b=document.createElement('span');l.textContent=`${i+1}. ${c.name}`;if(!c.i)l.className='me';b.textContent=c.fin?c.fin.toFixed(1)+'s':'still racing';l.append(b);return l}));render();if(!champ){$('go').textContent='Race again';$('gm').hidden=$('cups').hidden=$('trk').hidden=true;$('quit').textContent='Choose another track';$('quit').hidden=false}$('menu').scrollTop=0;recCheck()}
 $('keys').textContent=touch?'The car accelerates by itself. Steer on the left; brake, harpoon and trap on the right.':'Arrows or WASD to drive, Space or V for the handbrake, X for the harpoon, Shift to drop oil, P to pause. Gamepads work too.';
 const save=()=>{try{localStorage.rustline=JSON.stringify(T)}catch{}window.claude?.hot?.snapshot?.(()=>({T}))};
 const show=()=>{document.body.classList.toggle('tc',!!touch);document.body.style.setProperty('--fd',T.btn/100);document.body.classList.toggle('noharp',!T.harp);document.body.classList.toggle('man',touch&&!!T.gas);if(touch)$('keys').textContent=T.gas?'Hold Gas to accelerate. Drift is the handbrake: stay on the gas, steer in and hold it to slide round sharp corners. Slide from Gas to a weapon to fire without slowing.':'The car accelerates by itself. Drift is the handbrake: stay on the gas, steer in and hold it to slide round sharp corners. Harpoon and oil are on the right.';SL.forEach(([k,,,,,f])=>{$('s-'+k).value=T[k];$('o-'+k).textContent=f(T[k])})};
@@ -1793,12 +1802,70 @@ $('sl').innerHTML=SL.map(([k,n,a,b,s])=>`<label>${n}<input type="range" id="s-${
 SL.forEach(([k])=>$('s-'+k).oninput=e=>{T[k]=+e.target.value;if(k==='fx')FX.reset();show();save()});$('def').onclick=()=>{T={...DEF};show();save()};show();
 window.claude?.hot?.ready?.(d=>{if(d?.T){if(!d.T.pace)delete d.T.view;T={...DEF,...d.T};show()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!paused)toggle();ac?.suspend()}else ac?.resume()});
+// ---- lap records: the seven fastest laps of every track, arcade style. The name is asked for only when a lap earns a place
+const RECN=7,RECK='rustrec1'; // the number goes up when the handling changes so much that old laps cannot be compared
+let REC={},lapB=0,lapWhy='',recAt=0,recNew=null,recDone=null,recMark=null,typed='',myName='',recT=0,recPad='';
+try{REC=JSON.parse(localStorage[RECK]||'{}')||{}}catch{}try{myName=localStorage.rustname||''}catch{}if(myName)NAMES[0]=myName;
+// this device's laps and everybody else's, fastest seven
+const mine=i=>REC[TRK[i].name]||[],recOf=i=>{const n=TRK[i].name,m=mine(i),s=new Set(m.map(q=>q.i));return[...m,...OTH.filter(q=>q.k===n&&!s.has(q.i)&&s.add(q.i))].sort((a,b)=>a.t-b.t).slice(0,RECN)},saveRec=()=>{try{localStorage[RECK]=JSON.stringify(REC)}catch{}};
+// laps with help do not count: anything that makes the car faster or better at holding the road than standard
+const lapHelp=()=>T.top>DEF.top?'top speed is above standard':T.road>DEF.road?'the road is wider than standard':T.car<DEF.car?'the cars are smaller than standard':T.grip>DEF.grip?'grip is above standard':T.slide<DEF.slide?'tarmac sliding is below standard':T.loose<DEF.loose?'off-road sliding is below standard':up('eng')||up('tyre')?'championship upgrades make the car faster':'';
+const place7=t=>{const l=recOf(cur),n=l.filter(q=>q.t<=t).length;return n<RECN?n:-1};
+function lapDone(t){const w=lapHelp();if(w)lapWhy=w;else if(!lapB||t<lapB)lapB=t}
+const two=t=>{const m=floor(t/60);return m?m+':'+(t-m*60).toFixed(2).padStart(5,'0'):t.toFixed(2)};
+function recShow(i,mark){recAt=i;recMark=mark;$('rect').textContent=TRK[i].name;$('recw').textContent=recWhen();const l=recOf(i);$('recl').replaceChildren(...Array.from({length:RECN},(_,k)=>{const q=l[k],o=document.createElement('li');for(const x of[k+1,q?q.n:'',q?two(q.t):'']){const s=document.createElement('span');s.textContent=x;o.append(s)}if(!q)o.className='no';if(q&&q===mark)o.className='me';return o}));$('recn').hidden=!!l.length;$('recs').hidden=false;$('names').hidden=true;$('recx').focus({preventScroll:true})}
+function recStep(d){const a=CUPS.flatMap(c=>c[1]),k=a.indexOf(recAt);recShow(a[(k+d+a.length)%a.length])}
+const slots=()=>{$('slots').replaceChildren(...Array.from({length:7},(_,k)=>{const s=document.createElement('span');s.textContent=typed[k]||'';if(k===min(6,typed.length))s.className='on';return s}));$('nok').disabled=!typed};
+const LETTERS=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZÃÇÉ0123456789'];
+function typeIn(c){if(c==='del')typed=typed.slice(0,-1);else if(typed.length<7&&/^[\p{L}\p{N}]$/u.test(c=c.toLocaleUpperCase('pt')))typed+=c;slots()}
+// after a race, or when leaving one: is there a lap worth a place?
+function recCheck(then){const t=lapB,n=t?place7(t):-1;lapB=0;if(n<0)return then?.();recDone=then;recNew={t,at:cur};typed=myName;$('newh').textContent=n?'Top 7 lap':'New lap record';$('newt').textContent=`${two(t)} s, ${TH[n]} on ${TRK[cur].name}`;slots();recT=performance.now()+700;recPad='held';$('names').hidden=false;$('nok').focus({preventScroll:true})}
+function recSave(){if(!typed||!recNew||early())return;const{t,at}=recNew,q={n:typed,t:round(t*1000)/1000,d:Date.now(),i:random().toString(36).slice(2,10)},l=REC[TRK[at].name]=[...mine(at),q].sort((a,b)=>a.t-b.t).slice(0,RECN);myName=NAMES[0]=typed;try{localStorage.rustname=typed}catch{}saveRec();cars[0].name=typed;const me=$('res').querySelector('.me');if(me)me.firstChild.data=me.firstChild.data.replace(/\..*/,'. '+typed);recNew=null;recShow(at,l.includes(q)?q:null);shareLaps(true);const f=recDone;recDone=null;f?.()}
+function recSkip(){if(early())return;recNew=null;$('names').hidden=true;const f=recDone;recDone=null;f?.()}
+// thumbs and keys still down from the race must not type or save anything
+const early=()=>performance.now()<recT;
+const recOpen=()=>!$('recs').hidden||!$('names').hidden,recClose=()=>{if(!$('names').hidden)recSkip();else{$('recs').hidden=true;$('go').focus({preventScroll:true})}};
+$('keysg').innerHTML=[...LETTERS].map(c=>`<button data-c="${c}">${c}</button>`).join('')+'<button data-c="del" aria-label="Delete"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5h13v14H8l-6-7zM11 9l6 6m0-6l-6 6"/></svg></button>';
+$('keysg').onclick=e=>{const b=e.target.closest('button');if(b&&!early())typeIn(b.dataset.c)};
+$('nok').onclick=recSave;$('nno').onclick=recSkip;$('recx').onclick=recClose;$('recp').onclick=()=>recStep(-1);$('recq').onclick=()=>recStep(1);$('recb').onclick=()=>recShow(cur);
+addEventListener('keydown',e=>{if(!recOpen()||e.ctrlKey||e.metaKey||e.altKey&&!e.key.match(/^\p{L}$/u))return;const nm=!$('names').hidden;if(nm&&(early()||e.repeat&&e.key!=='Backspace')){e.preventDefault();return}if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();recClose()}else if(nm&&e.key==='Backspace'){e.preventDefault();typeIn('del')}else if(nm&&e.key==='Enter'&&!document.activeElement?.dataset?.c&&document.activeElement!==$('nno')){e.preventDefault();recSave()}else if(nm&&[...e.key].length===1&&e.key!==' '){e.preventDefault();typeIn(e.key)}else if(!nm&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();recStep(e.key==='ArrowLeft'?-1:1)}},true);
+// gamepad: move over the letters, A types, B deletes, Start confirms
+function recPoll(){if(!recOpen())return;const g=[...(navigator.getGamepads?.()||[])].find(Boolean);if(!g)return;const p=i=>g.buttons[i]?.pressed,x=g.axes[0]||0,y=g.axes[1]||0,k=p(9)?'ok':p(0)?'a':p(1)?'b':p(14)||x<-.6?'l':p(15)||x>.6?'r':p(12)||y<-.6?'u':p(13)||y>.6?'d':'';if(recPad==='held'){if(k||early())return;recPad=''}if(k===recPad)return;recPad=k;if(!k)return;
+ if($('names').hidden){if(k==='l'||k==='r')recStep(k==='l'?-1:1);else if(k==='a'||k==='b'||k==='ok')recClose();return}
+ if(k==='ok')return recSave();if(k==='b')return typeIn('del');const a=[...$('names').querySelectorAll('button:not(:disabled)')],f=document.activeElement;if(k==='a'){if(a.includes(f))f.click();return}if(!a.includes(f)){a[0].focus();return}
+ const c=b=>{const r=b.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},[fx,fy]=c(f);let best=null,bd=1e9;for(const b of a){if(b===f)continue;const[u,v]=c(b),dx=u-fx,dy=v-fy,m=k==='l'?-dx:k==='r'?dx:k==='u'?-dy:dy,s=k==='l'||k==='r'?abs(dy):abs(dx);if(m>4&&m+s*3<bd){bd=m+s*3;best=b}}best?.focus()}
+// ---- shared lap records. Every device keeps its own laps in one document of its own, and reads everybody's to build the tables.
+// The key only names the project. What may be written is decided by the rules in firestore.rules
+const FB={key:'AIzaSyADMLL7ML2SFbHiLbOqbU2o19ltr78UiNc',p:'rusty-racers'},FBD=`https://firestore.googleapis.com/v1/projects/${FB.p}/databases/(default)/documents/players`,RECV=1,FRESH=6*3600e3;
+let OTH=[],othAt=0,netBusy=false,idTok='',idEnd=0;
+try{const q=JSON.parse(localStorage.rustshared||'null');if(q&&q.v===RECV){OTH=q.l;othAt=q.at}}catch{}
+const webAuth=()=>{try{return JSON.parse(localStorage.rustauth||'null')}catch{return null}};
+const webCall=async(u,o={})=>{const a=new AbortController,h=setTimeout(()=>a.abort(),12000);try{const r=await fetch(u,{...o,signal:a.signal}),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error?.message||'http '+r.status),{code:r.status});return j}finally{clearTimeout(h)}};
+const webPost=(u,b,t='application/json')=>webCall(u+'?key='+FB.key,{method:'POST',headers:{'content-type':t},body:b});
+// an anonymous sign-in, made the first time this device has a lap to share
+async function webWho(){const a=webAuth();if(a&&idTok&&Date.now()<idEnd)return a.uid;
+ if(a)try{const j=await webPost('https://securetoken.googleapis.com/v1/token','grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt),'application/x-www-form-urlencoded');idTok=j.id_token;idEnd=Date.now()+(j.expires_in-120)*1000;localStorage.rustauth=JSON.stringify({uid:j.user_id,rt:j.refresh_token});return j.user_id}catch(e){if(e.code!==400)throw e}
+ const j=await webPost('https://identitytoolkit.googleapis.com/v1/accounts:signUp','{"returnSecureToken":true}');idTok=j.idToken;idEnd=Date.now()+(j.expiresIn-120)*1000;localStorage.rustauth=JSON.stringify({uid:j.localId,rt:j.refreshToken});return j.localId}
+const lapsText=()=>JSON.stringify(Object.fromEntries(Object.entries(REC).map(([k,l])=>[k,l.map(q=>[q.n,q.t,q.d,q.i])])));
+// a phone restored from a backup shares its document with the old one, so what is stored there is taken in before writing
+async function sendLaps(){const uid=await webWho();try{const d=await webCall(`${FBD}/${uid}?key=${FB.key}`),o=JSON.parse(d.fields.laps.stringValue);if(+d.fields.ver.integerValue===RECV)for(const k in o)if(GOOD[k]){const l=REC[k]||[];for(const[n,t,w,i]of o[k])if(!l.some(q=>q.i===i))l.push({n,t,d:w,i});REC[k]=l.sort((a,b)=>a.t-b.t).slice(0,RECN)}saveRec()}catch(e){if(e.code!==404)throw e}
+ const s=lapsText();await webCall(`${FBD}/${uid}?key=${FB.key}`,{method:'PATCH',headers:{'content-type':'application/json',authorization:'Bearer '+idTok},body:JSON.stringify({fields:{laps:{stringValue:s},ver:{integerValue:RECV},at:{timestampValue:new Date().toISOString()}}})});localStorage.rustsent=s}
+// nothing that comes back is trusted: names must be names, and no lap can be faster than the car
+const GOOD=Object.fromEntries(CUPS.flatMap(c=>c[1]).map(i=>[TRK[i].name,TRK[i].N*12/520]));
+async function fetchAll(){const out=[];let page='';for(let n=0;n<4;n++){const j=await webCall(`${FBD}?key=${FB.key}&pageSize=300${page&&'&pageToken='+encodeURIComponent(page)}`);for(const d of j.documents||[]){if(+d.fields?.ver?.integerValue!==RECV)continue;let o;try{o=JSON.parse(d.fields.laps.stringValue)}catch{continue}for(const k in o)if(GOOD[k]&&Array.isArray(o[k]))for(const q of o[k].slice(0,RECN))if(Array.isArray(q)&&typeof q[0]==='string'&&/^[\p{L}\p{N}]{1,7}$/u.test(q[0])&&q[1]>GOOD[k]&&q[1]<3600)out.push({k,n:q[0],t:+q[1],d:+q[2]||0,i:String(q[3])})}page=j.nextPageToken;if(!page)break}
+ // only laps that could show are kept
+ const by={};for(const q of out)(by[q.k]??=[]).push(q);OTH=Object.values(by).flatMap(l=>l.sort((a,b)=>a.t-b.t).slice(0,RECN*2));othAt=Date.now();try{localStorage.rustshared=JSON.stringify({v:RECV,at:othAt,l:OTH})}catch{}}
+// a page shown on claude.ai may not contact other services, so there the tables stay on the device
+const ALONE=!!window.claude||/claude/.test(location.hostname);if(ALONE)$('nok').textContent='Save name';
+async function shareLaps(now){if(netBusy||ALONE)return;netBusy=true;try{const s=lapsText();if(s!=='{}'&&s!==(localStorage.rustsent||'')){await sendLaps();now=true}if(now||Date.now()-othAt>FRESH)await fetchAll()}catch(e){share.err=e.message}finally{netBusy=false;if(!$('recs').hidden)recShow(recAt,recMark)}}
+const recWhen=()=>{if(ALONE)return'This device only';const s=lapsText();if(!netBusy&&s!=='{}'&&s!==(localStorage.rustsent||''))return othAt?'All players. Your latest laps are not shared yet':'This device only, not shared yet';if(!othAt)return'This device only';const d=new Date(othAt),h=Date.now()-othAt<FRESH*2;return h?'All players':'All players, as of '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+addEventListener('online',()=>{if(mode!=='race')shareLaps()});setTimeout(()=>{if(mode!=='race')shareLaps()},1500);
 let t0=29;try{t0=cl(+(localStorage.rusttrack??29),0,TRK.length-1)}catch{}if(t0<4)t0+=41;pick(t0);if(gm==='champ'){load(CUPS[C.cup][1][C.r]);reset(true);$('sub').textContent=`Finish ${THRU}th or better to move on. Upgrades carry over between cups.`}render();cam={x:cars[0].x,y:cars[0].y};
 let last=performance.now(),acc=0;
-function loop(t){FX.pace(t-last);const dt=min(.05,(t-last)/1000);last=t;if(!paused){acc+=dt;while(acc>=1/120){step(1/120);acc-=1/120}}const D=FX.on();FX.live=!!D;$('fx').hidden=!D;cv.style.visibility=D?'hidden':'';draw(paused?0:dt);if(D)FX.paint(D);hud(dt);
+function loop(t){FX.pace(t-last);const dt=min(.05,(t-last)/1000);last=t;if(!paused){acc+=dt;while(acc>=1/120){step(1/120);acc-=1/120}}recPoll();const D=FX.on();FX.live=!!D;$('fx').hidden=!D;cv.style.visibility=D?'hidden':'';draw(paused?0:dt);if(D)FX.paint(D);hud(dt);
  sound();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-window.rustline={get SG(){return SG},get bits(){return bits},get cam(){return cam},clk:()=>clock,onCoast,trig,step,start,get cars(){return cars},get time(){return time},get N(){return N},pick,get C(){return C},get herd(){return herd},get ufo(){return ufo},get mode(){return mode},back(){if(mode==='race'){if(!paused&&endT<=0)toggle();else if(paused)$('quit').click();return 1}return 0},TRK,CUPS,FX,load,reset,get LAPS(){return LAPS},get T(){return T},rig,beat,TUNES,get A(){return A},get tramHits(){return tramHits},set tramHits(v){tramHits=v},get oils(){return oils},key,auto(){cars[0].ai=true}};
+window.rustline={get SG(){return SG},get bits(){return bits},get cam(){return cam},clk:()=>clock,onCoast,trig,step,start,get cars(){return cars},get time(){return time},get N(){return N},pick,get C(){return C},get herd(){return herd},get ufo(){return ufo},get mode(){return mode},lapDone,recCheck,recShow,get REC(){return REC},set lapB(v){lapB=v},back(){if(recOpen()){recClose();return 1}if(mode==='race'){if(!paused&&endT<=0)toggle();else if(paused)$('quit').click();return 1}return 0},TRK,CUPS,FX,load,reset,get LAPS(){return LAPS},get T(){return T},rig,beat,TUNES,get A(){return A},get tramHits(){return tramHits},set tramHits(v){tramHits=v},get oils(){return oils},key,auto(){cars[0].ai=true}};
 }
 </script><style>
 /* phones held sideways: everything needed to start a race fits without scrolling */
@@ -1811,8 +1878,8 @@ window.rustline={get SG(){return SG},get bits(){return bits},get cam(){return ca
 #box:not(:has(#gm:not([hidden]))) #ttl,#box:not(:has(#gm:not([hidden]))) #sub{grid-column:1/-1!important}
 #cups{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}#cups button{font-size:14px;line-height:1.05;padding:2px}
 #trk{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))!important}#trk button{padding:6px 8px;font-size:13.5px;line-height:1.15}#trk b{font-size:16px;margin:0 0 1px}#trk svg{height:50px}
-#go,#quit{min-height:46px;width:100%;font-size:20px;border-radius:10px;font-weight:800}#go{position:sticky;bottom:0;z-index:1}
-#box:has(#quit:not([hidden])) #go{grid-column:1}#quit{grid-column:2!important;font-size:17px;background:#4a3d30}#quit[hidden]+*{grid-column:1/-1}
+#go,#quit{min-height:46px;width:100%;font-size:20px;border-radius:10px;font-weight:800}#gor{position:sticky;bottom:0;z-index:1}#gor .sec{background:#4a3d30;font-size:16px;padding:0 12px}
+#box:has(#quit:not([hidden])) #gor{grid-column:1}#quit{grid-column:2!important;font-size:17px;background:#4a3d30}#quit[hidden]+*{grid-column:1/-1}
 #ch{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:baseline}#ch h2{margin:0;font-size:18px}#shop,#tab{grid-column:1/-1;margin:0}#shop{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#shop button{min-height:0;padding:6px 8px;font-size:13px;line-height:1.15}#shop b{font-size:15.5px}
 #tab{columns:4;font-size:14px;line-height:1.2}#res{columns:2;column-gap:28px;font-size:18px}#res li{break-inside:avoid;padding:5px 0}
 #keys{font-size:14px;line-height:1.2}#sl{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}label{min-height:38px;font-size:16px}}
