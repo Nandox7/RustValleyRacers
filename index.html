@@ -111,7 +111,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <div id="sets" class="ov" role="dialog" aria-modal="true" aria-labelledby="seth" hidden><div class="pan wide"><div class="ch2 stick"><h2 id="seth">Settings</h2><button id="setx" class="sec">Close</button></div><div id="sl" class="grs"></div><h3>How to play</h3><p id="keys"></p><button class="sec" id="def">Reset these settings</button></div></div>
 <div id="net" class="ov" role="dialog" aria-modal="true" aria-labelledby="netth" hidden><div class="pan wide"><div class="ch2 stick"><h2 id="netth">Connection test</h2><button id="netx" class="sec">Close</button></div><div id="netpick"><p>One device hosts and shows a code. The other one joins with it.</p><div class="nb"><button id="neth" class="big">Host</button><button id="netj" class="big">Join</button></div></div><div id="netjoin" hidden><div class="nh"><b>Code from the host</b><div id="cslots"></div></div><div id="ckeys"></div><button id="netgo" class="big">Connect</button></div><div id="netrun" hidden><div id="netcode"></div></div><p id="nets" aria-live="polite"></p><div id="netrun2"><div id="netl"></div></div><button id="neta" class="sec">Start again</button></div></div>
 <div id="test" class="ov" role="dialog" aria-modal="true" aria-labelledby="testh" hidden><div class="pan wide"><div class="ch2 stick"><h2 id="testh">Test controls</h2><button id="testx" class="sec">Close</button></div><div class="fpr"><p id="fpsn"></p><button id="netb" class="sec">Connection test</button></div><p id="rdn"></p><div id="tl" class="grs"></div><button class="sec" id="tdef">Reset test controls</button></div></div>
-<div id="menu"><div id="ver">Version 9.6</div><div id="box" class="home"><div id="shn" hidden>Your name and race results are shared to balance the game. You can turn this off in Settings.</div><header id="top"><div id="tt"><h1 id="ttl">Rustline Rally</h1><p id="sub"></p></div><div id="gm" role="group" aria-label="Mode"><button data-m="single">Single race</button><button data-m="champ">Championship</button><button id="lobb">Multiplayer</button></div><button id="recb" class="sec ic" aria-label="Lap records"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v2q0 4 4.5 4M17 6h4v2q0 4-4.5 4M12 15v4M7.5 20h9"/></svg></button><button id="setb" class="sec ic" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg></button></header>
+<div id="menu"><div id="ver">Version 9.7</div><div id="box" class="home"><div id="shn" hidden>Your name and race results are shared to balance the game. You can turn this off in Settings.</div><header id="top"><div id="tt"><h1 id="ttl">Rustline Rally</h1><p id="sub"></p></div><div id="gm" role="group" aria-label="Mode"><button data-m="single">Single race</button><button data-m="champ">Championship</button><button id="lobb">Multiplayer</button></div><button id="recb" class="sec ic" aria-label="Lap records"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v2q0 4 4.5 4M17 6h4v2q0 4-4.5 4M12 15v4M7.5 20h9"/></svg></button><button id="setb" class="sec ic" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg></button></header>
 <div id="left"><button id="cupb"><span id="cupn"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div id="tcard"><button id="tprev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="tpic"></div><button id="tnext" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="tcap"><h2 id="tname"></h2><p id="tinfo"></p></div><div id="ch" hidden><h2 id="rd"></h2><div id="cash"></div><div id="shop"></div><ol id="tab"></ol></div><div id="rest" role="group" aria-label="Results" hidden><button data-v="pos">Standings</button><button data-v="laps">Your laps</button></div><ol id="res" hidden></ol><ol id="resl"></ol><div id="dmgb"><span>Damage to your car</span><div></div></div></div>
 <div id="side"><button id="carb" class="sec"><span>Your car</span><canvas id="carp"></canvas></button><button id="rivb" class="sec"><span>Rivals Level</span><b id="rivn"></b></button><button id="tlaps" aria-label="Fastest laps, open the full table"><span id="tlh">Fastest laps</span><ol id="tll"></ol></button><button id="go">Start race</button><button id="setp" class="sec">Settings</button><button id="quit" class="sec" hidden>Quit to menu</button></div></div></div>
 <script type="text/plain" id="pjs">/* PeerJS 1.5.5, MIT licence, peerjs.com */
@@ -537,7 +537,7 @@ function dodge(c,k,sp,lane,lim){for(const h of HZ){let g=h.k-k;if(g<0)g+=N;const
  return lane}
 // hazards acting on one car
 function hazards(c,dt,km,dm,ds,ks){const m=M[km],f=lat(m,c.x,c.y)/HW();c.fslow=c.fslip=0;if(!(clock-c.ct<.25))c.wt=max(0,(c.wt||0)-dt);if(c.air>0)return;
- for(const h of HZ){if(h.t==='cover')continue;if(h.t==='zone'){if(circ(km,h.k)>h.n||!zoneOn(h,clock)||dm>HW()+20||f<h.f0||f>h.f1)continue;
+ for(const h of HZ){if(h.t==='cover')continue;if(h.t==='zone'){if(circ(km,h.k)>h.n||!zoneOn(h,clock)||dm>HW()+20||f<h.f0||f>h.f1||h.art==='wave'&&f*HW()*h.dir>wvFront(h,(km-h.k+h.n+N)%N,wvU(h)))continue;
    if(h.fx==='slow'){c.fslow=1;if(random()<dt*16)puff(c.x-cos(c.a)*16,c.y-sin(c.a)*16,h.art==='ford'?'#cdeef2aa':th.dust,1,40)}else if(h.fx==='slip')c.fslip=1;
    else if(h.fx==='boost'){if(RACED&&!(c.bst>clock))RACED.b[c.i]++;if(!(c.bst>clock)&&c.i===0){sfx('jump',c);if(!c.ai&&mode==='race')buzz('boost')}c.bst=clock+.4;c.vx+=cos(c.a)*520*dt;c.vy+=sin(c.a)*520*dt}
    else{const F=h.fx==='mag'?cl((magAt(h,clock)-f)*HW()*4,-300,300):h.dir*(h.art==='steam'?430:250);if(h.fx==='push')c.fslip=.6;c.vx+=-sin(m.h)*F*dt;c.vy+=cos(m.h)*F*dt}continue}
@@ -1578,7 +1578,7 @@ function step(dt){clock+=dt;sgStep(dt);if(MPR.on&&!MPR.host)sgTrim();level=water
   repair(c,dt);slopes(c,dt);if(count>0&&mode==='race'){const[k,o]=gridAt(slotOf(c.g)),m=M[k];c.vx=c.vy=0;c.x=m.x-sin(m.h)*o;c.y=m.y+cos(m.h)*o;c.a=m.h;c.air=0;c.spin=0;c.safe=max(c.safe,.3);c.sl0=null}c.x+=c.vx*dt;c.y+=c.vy*dt;
   // looks only: rolling slowed so treads read as motion, not flicker
   c.sv+=(st-c.sv)*min(1,dt*12);c.roll+=(gas<-.7&&f>40?.15:1)*f*dt*.38;c.lean+=(cl(st*f/T.top,-1,1)-c.lean)*min(1,dt*8);
-  if(f>150&&random()<dt*f*.035)puff(c.x-cos(c.a)*17-sin(c.a)*(random()<.5?-8:8),c.y-sin(c.a)*17+cos(c.a)*(random()<.5?-8:8),sf?sf[5]:th?th.dust:mk?'#a79dc044':hv?'#d9c07a55':ic?'#ffffff77':'#cdb08a5c',1,12);
+  if(f>150&&random()<dt*f*.035)puff(c.x-cos(c.a)*17-sin(c.a)*(random()<.5?-8:8),c.y-sin(c.a)*17+cos(c.a)*(random()<.5?-8:8),wading(c)>.4?'#dff6fbcc':sf?sf[5]:th?th.dust:mk?'#a79dc044':hv?'#d9c07a55':ic?'#ffffff77':'#cdb08a5c',1,12);
   const fell=c.air<=0&&J.find(j=>j.g&&abs(c.p-j.g)<6);if(fell){puff(c.x,c.y,fell.leap?'#8a7a6acc':'#bdf0ea',22,90);sfx(fell.leap?'wreck':'splash',c);c.falls=(c.falls||0)+1;hurt(c,18,0,'fall');if(!c.ai)say('Too slow for the jump!',1.3);place(c,fell.g-40);c.air=0;c.fly=false}
   // water
   let[ds,ks]=near(S,c.x,c.y);if(inPit(c.x,c.y)&&ds<SW()+20){if(level>.5){puff(c.x,c.y,'#bdf0ea',22,90);sfx('splash',c);hurt(c,22,0,'water');if(!c.ai)say('Flooded!',1.2);place(c,iA+6);c.stall=max(c.stall,1);[ds,ks]=near(S,c.x,c.y)}else{const q=exp(-.32*dt);c.vx*=q;c.vy*=q;if(random()<dt*14)puff(c.x,c.y,'#bdf0ea',1,50)}}
@@ -1629,7 +1629,7 @@ ${hi?'#define HI':''}
 precision highp float;
 in vec2 uv;out vec4 o;
 uniform sampler2D base,mask,light;uniform vec2 org,view;uniform float t,swell,fog,ember;uniform vec3 amb;uniform vec4 wave[4];
-float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+float h1(vec2 p){uvec2 q=uvec2(ivec2(floor(p+.5)))*uvec2(1597334677u,3812015801u);uint n=(q.x^q.y)*1597334677u;n^=n>>15;return float((n*2246822519u)>>8)/16777216.;}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=ns(p)*.6+ns(p*2.1+7.)*.4;
 #ifdef HI
@@ -1638,14 +1638,14 @@ float fb(vec2 p){float a=ns(p)*.6+ns(p*2.1+7.)*.4;
  return a;}
 float surf(vec2 p){return ns(p*.024+vec2(t*.22,t*.14))+ns(p*.017+vec2(-t*.16,t*.18)+40.)+.35*ns(p*.05+vec2(t*.3,-t*.26)+9.);}
 float vein(vec2 p,float s){return pow(1.-abs(2.*ns(p+vec2(ns(p*.7+t*.2)*1.6,t*s))-1.),7.);}
-void main(){vec3 m=texture(mask,uv).rgb;vec2 w=org+uv*view,d=vec2(0.);float slope=0.;
+void main(){vec3 m=texture(mask,uv).rgb;m.r*=smoothstep(.03,.09,abs(m.r-.62));vec2 w=org+uv*view,d=vec2(0.);float slope=0.;
  if(m.r>.01){float a=surf(w),b=surf(w+vec2(5.,0.)),c=surf(w+vec2(0.,5.));vec2 n=vec2(a-b,a-c);slope=n.x+n.y;d+=n*26./view*m.r;}
  if(m.g>.01)d+=vec2(sin(w.y*.075+t*7.+ns(w*.03)*6.),sin(w.x*.06-t*5.)*.5)*2.1/view*m.g;
 #ifdef HI
  for(int i=0;i<4;i++)if(wave[i].w>0.){vec2 q=w-wave[i].xy;float r=length(q),e=(r-wave[i].z)/16.;d-=q/max(r,1.)*exp(-e*e)*wave[i].w*11./view;}
 #endif
  // near a shore, do not pull road or sand into the water
- if(m.r>.01)d*=smoothstep(.1,.8,texture(mask,uv+d).r+.15);
+ if(m.r>.01){float e=texture(mask,uv+d).r;d*=smoothstep(.1,.8,e*smoothstep(.03,.09,abs(e-.62))+.15);}
  vec3 c=texture(base,clamp(uv+d,0.,1.)).rgb;
  if(m.r>.01){float big=fb(w*.0045+vec2(t*.05,0.));c*=1.+slope*.62*m.r;c*=mix(1.,.84+.3*big,swell*m.r);
   float v=vein(w*.0125,.16)*.6+vein(w*.021+11.,-.13)*.4;c+=vec3(.72,.95,1.)*v*(.05+.2*big*big)*m.r;
@@ -1681,8 +1681,9 @@ void main(){vec3 m=texture(mask,uv).rgb;vec2 w=org+uv*view,d=vec2(0.);float slop
    for(const[p,c]of TRK[cur].bands||[]){if(D.sea?.includes(c)){m.fillStyle='#f00';m.fill(p)}else if(D.lava?.includes(c)){m.strokeStyle='#00a000';m.lineWidth=150;m.stroke(p);m.fillStyle='#00a0ff';m.fill(p)}else if(D.sea){m.fillStyle='#000';m.fill(p)}}
    m.strokeStyle=D.lava?'#003c00':'#000';m.fillStyle=m.strokeStyle;m.fill(strip(13));
    const dot=(x,y,r,c)=>{m.fillStyle=c;m.beginPath();m.arc(x,y,r,0,TAU);m.fill()};
-   for(const e of HZ)if(e.t==='zone'&&zoneOn(e,clock)){if(e.art==='wave'||e.art==='wet'){m.fillStyle=e.art==='wave'?'#b00000':'#700000';if(e.pool){m.strokeStyle=m.fillStyle;m.lineWidth=h-10;m.beginPath();e.seg.forEach((a,i)=>i?m.lineTo(a.x,a.y):m.moveTo(a.x,a.y));m.stroke()}else m.fill(zoneShape(e).a)}else if(e.art==='steam')for(let i=2;i<e.seg.length;i+=4)dot(e.seg[i].x,e.seg[i].y,h*.42,'#00d000')}
-   if(D.sea){for(const e of TRK[cur].props)if(e.t==='boat')dot(e.x,e.z,e.r*.95,'#000');for(const c of cars)dot(c.x,c.y,19*T.car,'#000')}
+   for(const e of HZ)if(e.t==='zone'&&zoneOn(e,clock)){if(e.art==='wet'){m.fillStyle='#700000';if(e.pool){m.strokeStyle=m.fillStyle;m.lineWidth=h-10;m.beginPath();e.seg.forEach((a,i)=>i?m.lineTo(a.x,a.y):m.moveTo(a.x,a.y));m.stroke()}else m.fill(zoneShape(e).a)}else if(e.art==='steam')for(let i=2;i<e.seg.length;i+=4)dot(e.seg[i].x,e.seg[i].y,h*.42,'#00d000')}
+   for(const e of HZ)if(e.wp){m.fillStyle='#f00';m.fill(e.wp)}
+   if(D.sea){for(const e of TRK[cur].props)if(e.t==='boat'&&abs(e.x-ox-w/z/2)<w/z/2+90&&abs(e.z-oy-hh/z/2)<hh/z/2+90){m.save();m.translate(e.x,e.z);m.rotate(e.a);m.fillStyle='#9e0000';m.beginPath();const R=e.r,b=R*.42;m.moveTo(-R-3,-b);m.lineTo(R*.3,-b);m.quadraticCurveTo(R,-b*.8,R*1.28,0);m.quadraticCurveTo(R,b*.8,R*.3,b);m.lineTo(-R-3,b);m.closePath();m.fill();m.restore()}for(const c of cars){m.save();m.translate(c.x,c.y);m.rotate(c.a);m.fillStyle='#9e0000';m.fillRect(-20*T.car,-11*T.car,40*T.car,22*T.car);m.restore()}}
    l.setTransform(1,0,0,1,0,0);l.globalCompositeOperation='source-over';l.fillStyle='#000';l.fillRect(0,0,lc.width,lc.height);l.globalCompositeOperation='lighter';l.setTransform(k2,0,0,k2,-ox*k2,-oy*k2);
    const X1=ox+w/z,Y1=oy+hh/z,vis=(x,y,r)=>x>ox-r&&x<X1+r&&y>oy-r&&y<Y1+r,lamp=(x,y,r,c,a=1)=>{if(vis(x,y,r)){l.globalAlpha=a;l.drawImage(spr(c,0),x-r,y-r,r*2,r*2)}},cone=(x,y,an,L,wd,c,a)=>{l.save();l.translate(x,y);l.rotate(an);l.globalAlpha=a;l.drawImage(spr(c,wd),0,-L*wd*.62,L,L*wd*1.24);l.restore()};
    if(D.night){for(const c of cars)if(vis(c.x,c.y,400)){if(c.xa>.05)lamp(c.x-cos(c.a)*34,c.y-sin(c.a)*34,95*c.xa,'255,150,60',.9*c.xa);const fA=(fireOn(c,-1)+fireOn(c,1))/2;if(fA>.04)lamp(c.x+cos(c.a)*9,c.y+sin(c.a)*9,(60+55*max(0,fireK(c)))*(.9+.2*noise2(clock*11,c.i,3)),'255,140,50',.95*fA);for(const e of[-1,1]){const X=c.x+cos(c.a)*17-sin(c.a)*6.5*e,Y=c.y+sin(c.a)*17+cos(c.a)*6.5*e;cone(X,Y,c.a+e*.085,c.i?235:345,.38,'255,238,200',c.i?.7:1);lamp(X,Y,13,'255,246,220',.9)}lamp(c.x,c.y,c.i?56:84,'190,205,255',.36);lamp(c.x-cos(c.a)*22,c.y-sin(c.a)*22,34,'255,50,30',.6)}
@@ -1773,6 +1774,41 @@ function zoneShape(z){return z.nat??=(()=>{const w=HW(),n=z.seg.length,q=rng(z.k
  const spots=[];for(let i=0;i<26;i++){const k=1+q()*(n-3),f=full?q()*1.7-.85:left?-.9+q()*.75*(z.f1+.9):.9-q()*.75*(.9-z.f0),m=z.seg[floor(k)];spots.push([m.x-sin(m.h)*f*w,m.y+cos(m.h)*f*w,q(),m.h,q()])}
  return{a:mk(0,1),b:mk(6,2),c:mk(14,3),d:mk(24,4),spots,full}})()}
 const ZCOL={ford:['#12333c66','#5f9ea4','#3b8796','#2a6c80','#e9fbf8'],wave:['#0e3c4a55','#7cc9d4','#4fb0c4','#3a96b0','#ffffff'],sand:['#4a2f1033','#c99a55','#e2b56c','#f0ca86','#fbe2ae'],mud:['#1d110a77','#4d311b','#69462a','#7d5736','#a57b50']};
+const SEAC=['#2f93a8','#52b3bd'],hitC=document.createElement('canvas').getContext('2d'),inSea=(x,y,list)=>{for(const[p,c]of TRK[cur].bands||[])if((list||SEAC).includes(c)&&hitC.isPointInPath(p,x,y))return true;return false};
+const wvU=(z,t=clock)=>(t+z.off)%z.per,wvRise=u=>u<.45?1-(1-u/.45)**2:u<2.3?1:u<4?1-smooth(2.3,4,u):0,wvEnv=(z,i)=>exp(-(abs((i-z.n)/(z.n+2.5))**6)*1.6);
+// how far out the sea lies at each point along the zone, seen from the edge of the road
+function wvSea(z){return z.sea??=(()=>{const r=[];for(let i=-5;i<=z.n*2+5;i++){const k=(z.k-z.n+i+2*N)%N,m=M[k],w=HW(k);let d=0;for(;d<220;d+=8){const o=-z.dir*(w+d+14);if(inSea(m.x-sin(m.h)*o,m.y+cos(m.h)*o))break}r.push(d>=220?120:d)}return r.map((v,i)=>{let a=0,n=0;for(let j=-3;j<=3;j++)if(r[i+j]!=null){a+=r[i+j];n++}return a/n})})()}
+// where the front is now, measured from the sea side of the road: -w is the near edge, +w the far one
+const wvFront=(z,i,u)=>{const d=wvSea(z)[cl(round(i)+5,0,z.n*2+10)],w=HW(z.k);return-(w+d)+(w*2+d+20)*wvRise(u)*wvEnv(z,i)};
+function waveArt(z){const w=HW(z.k),u=wvU(z),pre=z.per-1.9,S=wvSea(z),at=(i,o)=>{const a=floor(i),f=i-a,m=M[(z.k-z.n+a+2*N)%N],e=M[(z.k-z.n+a+1+2*N)%N],h=m.h+wrap(e.h-m.h)*f,q=-z.dir*-o;return[m.x+(e.x-m.x)*f-sin(h)*q,m.y+(e.y-m.y)*f+cos(h)*q]},I=[];for(let i=-4.5;i<=z.n*2+4.5;i+=.5)I.push(i);const run=(p,P,on)=>{on?p.lineTo(...P[0]):p.moveTo(...P[0]);for(let j=1;j<P.length-1;j++)p.quadraticCurveTo(P[j][0],P[j][1],(P[j][0]+P[j+1][0])/2,(P[j][1]+P[j+1][1])/2);p.lineTo(...P.at(-1))},area=(f,b)=>{const p=new Path2D();run(p,I.map(i=>at(i,f(i))));run(p,I.map(i=>at(i,b(i))).reverse(),1);p.closePath();return p};
+ z.wp=null;g.save();g.lineCap=g.lineJoin='round';g.setLineDash([]);const sea=i=>-(w+S[cl(round(i)+5,0,S.length-1)]);
+ // wet road, for a while after the water has gone
+ if(u>.3&&u<7.5){g.globalAlpha=.42*(1-smooth(4,7.5,u));g.fillStyle='#17303c';g.fill(area(i=>sea(i)+(w-10-sea(i))*wvEnv(z,i)*min(1,wvRise(min(u,1)))+(noise2(i*.7+z.k,4,6)-.5)*22,i=>sea(i)-10))}
+ // the swell on its way in
+ if(u>pre||u<.12){const v=u>pre?(u-pre)/1.9:1,o=i=>sea(i)-(1-v)*240+(noise2(i*.45,v*3+z.k,3)-.5)*20;for(const[k,c,l,al]of[[0,'#17647a',62,.45],[4,'#7fd6e2',26,.85],[4,'#ffffff',8,.95]]){const T2=i=>Math.max(0,wvEnv(z,i)-.22)*1.28;g.globalAlpha=min(1,v*2.2)*al;g.fillStyle=c;g.fill(area(i=>o(i)+14-k,i=>o(i)+14-k-l*(.4+v*.7)*T2(i)-.1))}}
+ if(u<4){const E=z.e??=1,rag=i=>(noise2(i*.55+z.k,clock*.5,11)-.5)*30+(noise2(i*1.9,clock*.9+z.k,12)-.5)*11,F=i=>wvFront(z,i,u)+rag(i)*min(1,u*4),B=i=>sea(i)-26,A=area(F,B),go=u<2.3;z.wp=A;
+  g.globalAlpha=.25;g.fillStyle='#0a2a36';g.fill(area(i=>F(i)+7,i=>F(i)-12));g.fillStyle='#3fa9be';for(let n=0;n<7;n++){g.globalAlpha=.36;g.fill(area(F,i=>min(F(i)-4,sea(i)+16-n*9-(noise2(i*.6,n+z.k,8)-.5)*14)))}g.fillStyle='#7fd9e4';for(const d of[16,40,70]){g.globalAlpha=.16;g.fill(area(F,i=>max(sea(i),F(i)-d-(noise2(i*.7,d,8)-.5)*20)))}g.globalAlpha=1;const A2=area(F,i=>min(F(i)-4,sea(i)+20+(noise2(i*.8,z.k,18)-.5)*20));
+  webOn(A2,.3,.72,sin(clock*.5)*14,-clock*9%184.3);webOn(A2,.14,1.4,-clock*11%358.4,sin(clock*.4)*20);
+  // foam: a fat white band with a ragged back edge, droplets thrown ahead of it and streaks behind
+  const k=go?26*(1-.45*smooth(.5,2.3,u)):9;g.fillStyle='#fff';g.globalAlpha=go?1:.8;g.fill(area(F,i=>F(i)-8-k*(.5+wvEnv(z,i)*.5)-(noise2(i*.9,clock*.5+9,14)-.35)*(16+k*.7)));g.beginPath();for(const i of I){const r=noise2(i*2.7,floor(clock*2.2),31);if(r>.56){const R=(r-.5)*13,a=at(i,F(i)+5+r*(go?15:5));g.moveTo(a[0]+R,a[1]);g.arc(a[0],a[1],R,0,TAU)}if(r<.4){const R=(.45-r)*13,a=at(i,F(i)-k-20-r*50);g.moveTo(a[0]+R,a[1]);g.arc(a[0],a[1],R,0,TAU)}}g.fill();
+  g.globalAlpha=.55*(go?1:.6);g.strokeStyle='#fff';g.lineWidth=3.4;g.setLineDash([22,30]);g.lineDashOffset=clock*(go?-12:18);for(const d of[62,104,150]){const p=new Path2D();let s=0;for(const i of I){const o=F(i)-d+sin(i*.5+d+clock)*6;if(o<sea(i)-8){s=0;continue}const a=at(i,o);s++?p.lineTo(...a):p.moveTo(...a)}g.stroke(p)}g.setLineDash([]);
+  if(u<.7&&!paused)for(let n=0;n<5;n++){const i=random()*z.n*2,a=at(i,F(i)),h=M[(z.k-z.n+floor(i)+2*N)%N].h,v=70+random()*150;spray(a[0],a[1],-sin(h)*z.dir*v+(random()-.5)*60,cos(h)*z.dir*v+(random()-.5)*60,70+random()*170,1.3+random()*random()*4.2)}}
+ if(z.lu>u&&mode==='race'&&hypot(M[z.k].x-cars[0].x,M[z.k].y-cars[0].y)<620)sfx('crash',M[z.k]);z.lu=u;g.restore()}
+// spray: drops that fly up and fall back. Only for show, so every device makes its own
+let DROPS=[],DROPT=0;const spray=(x,y,vx,vy,vz,r)=>{if(DROPS.length<(T.fx?320:170))DROPS.push({x,y,z:5,vx,vy,vz,r})};
+const LAKEC=[...SEAC,'#23485c','#2a6076','#2f97a0','#3b8ea0','#5fa7a0','#8cc2d8'];
+function waterAtXY(x,y){const t=TRK[cur];if(t.sea&&x>t.sea.x0-250&&x<t.sea.x1+250&&y>waterLine(x)+6)return true;if(inSea(x,y,LAKEC))return true;if(hv&&!clearP(x,y))return true;if(!th?.snow)for(const q of t.marks||[]){if(q[0]==='lake'&&((x-q[1])/q[3])**2+((y-q[2])/q[4])**2<1)return true;if(q[0]==='channel'&&abs(x-q[1])<q[3]/2&&abs(y-q[2])<q[4]/2)return true}return false}
+// is this car driving through water? 1 deep, less for puddles
+function wading(c){if(c.dep>4)return 1;if(hv&&wetness(c.p)>.3)return.6;for(const h of HZ)if(h.t==='zone'&&circ(c.p,h.k)<=h.n){const f=lat(M[c.p],c.x,c.y)/HW(c.p);if(h.art==='wave'){if(f*HW(c.p)*h.dir<wvFront(h,(c.p-h.k+h.n+N)%N,wvU(h))-4)return 1}else if((h.art==='ford'||h.art==='wet'&&!/Ice/.test(h.say||'')&&!ic&&!th?.snow)&&zoneOn(h,clock)&&f>h.f0&&f<h.f1)return h.art==='ford'?1:.7}return 0}
+function splashes(vis){const dt=cl(clock-DROPT,0,.05);DROPT=clock;g.setLineDash([]);
+ for(const c of cars){const V=hypot(c.vx,c.vy);if(c.air>0||V<110||!vis(c.x,c.y,90)){c.wd=0;continue}const q=cl((V-110)/230,0,1),ux=c.vx/V,uy=c.vy/V,w=wading(c);c.wd=(c.wd||0)+((w?w:0)-(c.wd||0))*min(1,dt*(w?14:7));
+  if(w)for(const s of[-1,1]){let n=dt*(c.i?46:95)*q*w;while(n>random()){n--;const l=(random()*26-8)*T.car,x=c.x+ux*l-uy*s*11*T.car,y=c.y+uy*l+ux*s*11*T.car,v=(60+random()*150)*(.4+q);spray(x,y,ux*V*.38-uy*s*v,uy*V*.38+ux*s*v,(60+random()*130)*(.45+q*.7),1.2+random()*random()*4.4)}}
+  // water beside the road: the draught of a fast car whips spray off its edge
+  else if(q>.35&&dt>0){const m=M[c.p],hw=HW(c.p),o=lat(m,c.x,c.y);if(!(c.wq>clock)||c.wq>clock+1){c.wq=clock+.07;c.wside=[-1,1].map(s=>{for(let d=hw+14;d<hw+62;d+=12){if(d-o*s>125)break;if(waterAtXY(m.x-sin(m.h)*d*s,m.y+cos(m.h)*d*s))return d+3}return 0})}
+   c.wside?.forEach((d,j)=>{if(!d)return;const s=j?1:-1,k=cl(1.35-(d-o*s)/125,.15,1);let n=dt*(c.i?34:72)*q*k;while(n>random()){n--;const l=(random()*50-34),v=50+random()*130,x=m.x-sin(m.h)*d*s+ux*l,y=m.y+cos(m.h)*d*s+uy*l;spray(x+(c.x-m.x)*ux*ux,y+(c.y-m.y)*uy*uy,ux*V*.3-sin(m.h)*s*v,uy*V*.3+cos(m.h)*s*v,(70+random()*150)*(.4+q*.7)*k,1.2+random()*random()*4.2)}})}
+  // two wings of water beside a car that drives through it
+  if(c.wd>.08){const k=c.wd*q,L=T.car;g.save();g.translate(c.x,c.y);g.rotate(atan2(uy,ux));for(const s of[-1,1])for(const[z,f,a]of[[1,'#a9dcea',.42],[.66,'#ffffff',.72]]){const R=(9+21*k)*z*(.92+.16*noise2(clock*16,c.i+s,5)),B=(20+34*k)*z,n=noise2(clock*13,c.i*5+s,9)*6;g.globalAlpha=a*min(1,k*2.2)*(FXT[TRK[cur].name]?.night?.55:1);g.fillStyle=f;g.beginPath();g.moveTo(18*L,s*8*L);g.bezierCurveTo(12*L,s*(10*L+R*.5),-B*.2,s*(10*L+R),-B-n,s*(9*L+R*1.12));g.bezierCurveTo(-B*.72,s*(9*L+R*.72),-B*.75+n,s*(9*L+R*.5),-B*.95,s*(9*L+R*.38));g.bezierCurveTo(-B*.45,s*(9*L+R*.36),-B*.3,s*(9*L+R*.1),-12*L,s*9*L);g.closePath();g.fill()}g.restore()}}
+ for(const d of DROPS){d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;d.vz-=520*dt;d.vx*=1-dt*1.6;d.vy*=1-dt*1.6}DROPS=DROPS.filter(d=>d.z>0);g.globalAlpha=.92;for(const d of DROPS)if(vis(d.x,d.y-d.z,30)){const e=d.r*(1+d.z*.004);g.fillStyle=d.r>3?'#a9e4f8':'#fff';g.beginPath();g.ellipse(d.x,d.y-d.z*.7,e,e*1.2,0,0,TAU);g.fill()}g.globalAlpha=1}
 function zoneArt(z,fade,w){const S=zoneShape(z),a=z.art,C=ZCOL[a];g.save();g.lineJoin='round';g.setLineDash([]);
  const blobs=(f,n,k)=>{for(let i=0;i<n;i++){const[x,y,u,h,v]=S.spots[i];g.save();g.translate(x,y);g.rotate(h+(v-.5)*.5);g.scale(k*(.5+u*.7),k*(.36+v*.3));f(U[(i+z.k)%7],i);g.restore()}};
  if(a==='wet'||a==='oil'){const ice=/Ice/.test(z.say||''),oil=a==='oil';g.globalAlpha=fade*(oil?.38:ice?.34:.4);g.fillStyle=oil?'#0c0a10':ice?'#bfe6f4':'#0d2430';g.fill(S.a);g.globalAlpha=fade*.6;g.fill(S.c);
@@ -1813,7 +1849,9 @@ function scene(vis,h){const w=h/2;
  // the cut: solid or gone
  if(th.sc){const q=cutLeft(),a=floor(S.length*.2),b=floor(S.length*.8);if(!TRK[cur].cp)TRK[cur].cp=path(S.slice(a,b));const p=TRK[cur].cp;if(q<0||q<2.5&&floor(clock*6)%2){g.lineCap='round';stroke(p,th.sc.edge,SW()*2+8);stroke(p,th.sc.col,SW()*2-4);stroke(p,'#ffffff44',4,[30,40]);g.lineCap='butt';g.setLineDash([])}
   for(const m of[M[(iA-6+N)%N]])if(vis(m.x,m.y,130)){const s=lat(m,S[8].x,S[8].y)>0?1:-1,x=m.x-sin(m.h)*(w+22)*s,y=m.y+cos(m.h)*(w+22)*s;g.save();g.translate(x,y);disc(15,'#1d1a17');disc(9,q<0?'#ff4a32':q<4?'#ffd23f':'#6fe06a');g.restore()}}
- for(const z of HZ)if(z.t==='zone'&&vis(M[z.k].x,M[z.k].y,z.n*12+120)){const on=zoneOn(z,clock),soon=!on&&zoneOn(z,clock+1.6);if(!on&&!soon&&z.fx!=='mag')continue;const fade=on?1:.25;
+ for(const o of TRK[cur].props)if(o.t==='boat'&&!th.fold&&vis(o.x,o.z,o.r*1.6)){const k=(clock*.35+o.n*.37)%1;g.save();g.translate(o.x,o.z);g.rotate(o.a);g.setLineDash([]);g.strokeStyle='#e6fbff';g.lineWidth=1.8;for(const u of[k,(k+.5)%1]){g.globalAlpha=.34*sin(PI*u);const e=4+u*13,R=o.r,b=R*.35+e;g.beginPath();g.moveTo(-R-e*.6,-b*.8);g.quadraticCurveTo(-R,-b,-R*.6,-b);g.lineTo(R*.3,-b);g.quadraticCurveTo(R+e*.4,-b*.75,R*1.2+e,0);g.quadraticCurveTo(R+e*.4,b*.75,R*.3,b);g.lineTo(-R*.6,b);g.quadraticCurveTo(-R,b,-R-e*.6,b*.8);g.stroke()}g.restore()}
+ for(const z of HZ)if(z.art==='wave'){if(vis(M[z.k].x,M[z.k].y,z.n*12+330))waveArt(z);else{z.wp=null;z.lu=0}}
+ for(const z of HZ)if(z.t==='zone'&&z.art!=='wave'&&vis(M[z.k].x,M[z.k].y,z.n*12+120)){const on=zoneOn(z,clock),soon=!on&&zoneOn(z,clock+1.6);if(!on&&!soon&&z.fx!=='mag')continue;const fade=on?1:.25;
   if(z.fx==='boost'){for(let j=-4;j<=4;j+=2)across(z.seg[cl(j+z.n,0,z.seg.length-1)],()=>{const y=(z.f0+z.f1)/2*HW(),u=(z.f1-z.f0)*HW()/2-4;g.fillStyle=(floor(clock*10)+j/2)%3===0?'#fff3b0':'#3fd0c0';g.beginPath();g.moveTo(-9,y-u);g.lineTo(7,y);g.lineTo(-9,y+u);g.lineTo(-1,y+u);g.lineTo(16,y);g.lineTo(-1,y-u);g.fill()});continue}
   if(z.fx==='mag')continue;if(z.pool){spill(z);continue}
   const n=z.seg.length;if(z.art!=='steam')zoneArt(z,fade,w);
@@ -1879,7 +1917,7 @@ function above(vis,h,carArt){const w=h/2;
  for(const XR of XS)if(XR.over&&!XR.leap&&vis(M[XR.k].x,M[XR.k].y,280)){const hb=th.fold?HW(XR.k)*2:h,w=hb/2;g.save();g.translate(12,20);stroke(XR.p,'#0006',hb+30);g.restore();stroke(XR.p,'#241c15',hb+24);stroke(XR.p,th.bar[0],hb+18);stroke(XR.p,th.bar[1],hb+18,[26,26]);stroke(XR.p,'#2a2119',hb+6);stroke(XR.p,th.road,hb);stroke(XR.p,'#ffffff30',4,[36,32]);g.setLineDash([]);for(let j=-14;j<=14;j+=4)across(M[(XR.k+j+N)%N],()=>{g.fillStyle='#0002';g.fillRect(-2,-w+4,4,hb-8)});gridMarks((x,y)=>hypot(x-M[XR.k].x,y-M[XR.k].y)<185&&vis(x,y,90),k=>circ(k,XR.k)<=16);for(const c of cars)if(circ(c.p,XR.k)<=16)carArt(c)}
  for(const z of HZ)if(z.t==='cover'&&vis(M[z.k].x,M[z.k].y,z.n*8+160)){if(z.rock){archRock(z)}else coverArt(z,h);
   // your own car shows as a marker while it is under cover
-  const c=cars[0];if(mode==='race'&&circ(c.p,z.k)<=z.n/2){g.save();g.translate(c.x,c.y);g.rotate(c.a);g.fillStyle='#ffd23f';g.strokeStyle='#1c140e';g.lineWidth=3;g.beginPath();g.moveTo(17,0);g.lineTo(-11,-10);g.lineTo(-5,0);g.lineTo(-11,10);g.closePath();g.stroke();g.fill();g.restore()}}}
+  const c=cars[0];if(window.UNDERARROW&&mode==='race'&&circ(c.p,z.k)<=z.n/2){g.save();g.translate(c.x,c.y);g.rotate(c.a);g.fillStyle='#ffd23f';g.strokeStyle='#1c140e';g.lineWidth=3;g.beginPath();g.moveTo(17,0);g.lineTo(-11,-10);g.lineTo(-5,0);g.lineTo(-11,10);g.closePath();g.stroke();g.fill();g.restore()}}}
 // darkness, storms and weather, in screen space
 const dk=document.createElement('canvas'),dg=dk.getContext('2d');
 function mood(ox,oy,z){const c=cars[0],P=(x,y)=>[(x-ox)*z/4,(y-oy)*z/4],w=Math.ceil(W/4),h=Math.ceil(H/4);let storm=0;if(th.storm&&mode==='race'){const q=(clock+8)%th.storm.per,o=th.storm.on;storm=q<o?min(1,q/1.5,(o-q)/1.5):0}
@@ -1994,7 +2032,7 @@ for(let i=14;i<S.length;i+=36)arrow(S[i],'#ffd23f')}else if(!stillOld(vw))flatMa
  for(const p of puffs){g.globalAlpha=min(1,p.t*1.6)*.8;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,TAU);g.fill()}g.globalAlpha=1;
  // air rushing past a car in a slipstream
  g.save();g.setLineDash([]);g.lineCap='round';for(const c of cars){const q=c.dft||0;if(q<.2||c.air>0||!vis(c.x,c.y,60))continue;const V=hypot(c.vx,c.vy)||1,ux=c.vx/V,uy=c.vy/V,own=!c.i;for(let i=0;i<(own?10:6);i++){const s=i%2?1:-1,w=(12+(i>>1)*3)*T.car,u=(clock*3.4+i*.37+c.i*.21)%1,l=(34-u*84)*T.car,n=(own?18+20*q:12+14*q)*T.car,x=c.x+ux*l-uy*w*s,y=c.y+uy*l+ux*w*s;g.globalAlpha=min(1,(q-.15)*(own?1.4:.5)*sin(PI*u));g.strokeStyle='#ffffff';g.lineWidth=own?2.6:1.7;g.beginPath();g.moveTo(x,y);g.lineTo(x-ux*n,y-uy*n);g.stroke()}}g.restore();
- sgAir(vis,ox,oy,vw,vh);
+ splashes(vis);sgAir(vis,ox,oy,vw,vh);
  FX.view=[ox,oy,z,h];FX.warn=[];if(th)mood(ox,oy,z);mpNames(z,ox,oy);
  if(mode==='race'&&z*CL<13){const c=cars[0];g.save();g.translate(c.x,c.y-34/z*.7);g.scale(1/z,1/z);g.fillStyle='#ffd23f';g.strokeStyle='#1c140e';g.lineWidth=3;g.setLineDash([]);g.beginPath();g.moveTo(0,8);g.lineTo(-7,-5);g.lineTo(7,-5);g.closePath();g.stroke();g.fill();g.restore()}
  // early warning: traps on the road ahead that are still off screen
